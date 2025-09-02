@@ -5,6 +5,7 @@ Here, you'll find a few useful tools that I've created and they're generally pre
 ## Contents
 
 1. [Tidying Up Your Folder a Bit](#tidying-up-your-folder-a-bit)
+2. [Forgot your Password? Here it is!](#forgot-your-password-here-it-is)
 
 ### Tidying Up Your Folder a Bit
 
@@ -19,3 +20,11 @@ See the [file](reorganise_folder.py) to see how it works (vv simple and can be a
 Using registry editor, locate `HKEY_CLASSES_ROOT\Directory\Background\shell\` and add a new key. Name it however you like (this will be what appears in the context menu). Then, add a new key to this key and call it `command`. Modify this command to read something like `"C:\path\to\your\pythonw.exe" "C:\path\to\this\script" "%V"`. The `"%V"` passes the directory to the script.
 
 Try it out and add more categories to the script if you'd like! Or let me know if there are any you'd like added!
+
+### Forgot your Password? Here it is!
+
+> (and the password to every other network you've connected to)
+
+[This script](password_getter.py) is a little nifty script that uses Windows' built-in network shell (`netsh`) to retrieve the information of any networks your device has previously connected to.
+
+Hidden away in this information is the password you last used to log in to it! It isn't necessarily the actual password if it's been updated since then, but it's good to know you can get it if you've forgotten it!
