@@ -57,6 +57,8 @@ def reorg_by_date(folder, component):
     comp_codes = {'Year': '%Y',
                   'Month': '%B'}
     for file in os.listdir(folder):
+        if os.path.splitext(file)[1] == '':
+            continue
         date_str = datetime.fromtimestamp(os.path.getmtime(os.path.join(folder, file))).strftime(comp_codes[component])
         target_folder = os.path.join(folder, date_str)
         os.makedirs(target_folder, exist_ok=True)
@@ -65,6 +67,8 @@ def reorg_by_date(folder, component):
 def reorg_by_type(folder):
     for file in os.listdir(folder):
         file_ext = os.path.splitext(file)[1]
+        if file_ext == '':
+            continue
         target_folder = os.path.join(folder, file_ext)
         os.makedirs(target_folder, exist_ok=True)
         shutil.move(os.path.join(folder, file), os.path.join(target_folder, file))
