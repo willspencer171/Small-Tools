@@ -214,3 +214,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Files I don't want to upload (yet)
+speech_rec_to_text.py

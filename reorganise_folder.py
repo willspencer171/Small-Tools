@@ -9,26 +9,42 @@ def main():
     folder = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
 
     root = tk.Tk()
-    root.title("Reorganise")
-    root.geometry("300x150")
+    root.title('Reorganise')
+    root.geometry('300x200')
 
-    labFrame = ttk.Labelframe(root, text="Reorganise by")
+    labFrame = ttk.Labelframe(root, text='Reorganise by')
     labFrame.pack()
 
     opts = ['Date', 'File Type']
     selected = tk.StringVar()
+    second_selected = tk.StringVar()
+
+    def on_cbox_update(event):
+
+        if hasattr(on_cbox_update, 'second_cbox') and on_cbox_update.second_cbox.winfo_exists():
+            on_cbox_update.second_cbox.destroy()
+
+        if selected.get() == 'Date':
+            on_cbox_update.second_cbox = ttk.Combobox(labFrame, values=['Month', 'Year'], state='readonly', textvariable=second_selected)
+            on_cbox_update.second_cbox.current(0)
+            btn.pack_forget()
+            on_cbox_update.second_cbox.pack(pady=10)
+            btn.pack(pady=10)
 
     combo = ttk.Combobox(labFrame, textvariable=selected, values=opts, state='readonly')
-    combo.current(0)
+    combo.current(1)
     combo.pack(pady=10)
+    combo.bind('<<ComboboxSelected>>', on_cbox_update)
 
     def on_submit():
         choice = selected.get()
-        messagebox.showinfo('Reorganising...', f'Collecting files and sorting them by {choice}')
+        okay = messagebox.askokcancel('Reorganising...', f'Collecting files and sorting them by {choice.lower()}. Continue?')
+        if not okay:
+            return
         root.destroy()
 
         if choice == 'Date':
-            reorg_by_date(folder)
+            reorg_by_date(folder, second_selected.get())
         elif choice == 'File Type':
             reorg_by_type(folder)
 
@@ -37,9 +53,11 @@ def main():
 
     root.mainloop()
 
-def reorg_by_date(folder):
+def reorg_by_date(folder, component):
+    comp_codes = {'Year': '%Y',
+                  'Month': '%B'}
     for file in os.listdir(folder):
-        date_str = datetime.fromtimestamp(os.path.getctime(os.path.join(folder, file))).strftime("%Y")
+        date_str = datetime.fromtimestamp(os.path.getmtime(os.path.join(folder, file))).strftime(comp_codes[component])
         target_folder = os.path.join(folder, date_str)
         os.makedirs(target_folder, exist_ok=True)
         shutil.move(os.path.join(folder, file), os.path.join(target_folder, file))
@@ -51,5 +69,5 @@ def reorg_by_type(folder):
         os.makedirs(target_folder, exist_ok=True)
         shutil.move(os.path.join(folder, file), os.path.join(target_folder, file))
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
