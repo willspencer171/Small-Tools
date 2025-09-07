@@ -6,6 +6,7 @@ Here, you'll find a few useful tools that I've created and they're generally pre
 
 1. [Tidying Up Your Folder a Bit](#tidying-up-your-folder-a-bit)
 2. [Forgot your Password? Here it is!](#forgot-your-password-here-it-is)
+3. [Speedtest by... Me?](#speedtest-by-me)
 
 ## Tidying Up Your Folder a Bit
 
