@@ -2,6 +2,9 @@ import subprocess
 import re
 import time
 import requests
+from matplotlib import pyplot as plt
+import seaborn as sns
+from scipy.ndimage import uniform_filter1d
 
 ############
 ### PING ###
@@ -34,12 +37,30 @@ start = time.time()
 
 res = requests.get(url, stream=True)
 
-for chunk in res.iter_content(2**20):
-    if chunk:
-        size += len(chunk)
+speeds = []
 
-end = time.time()
+size = 0
+last_time = time.time()
+start_time = last_time
 
-mbps = (size * 8) / (end - start) / 10**6
+for chunk in res.iter_content(2 ** 20):
+    if not chunk:
+        continue
 
-print(f'Download speed: {mbps:.2f}Mbps')
+    now = time.time()
+    elapsed = now - last_time
+    size += len(chunk)
+
+    if elapsed > 0:
+        mbps = (len(chunk) * 8) / (elapsed * 10 ** 6)
+        speeds.append(mbps)
+        print(f"Instant speed: {mbps:.2f} Mbps")
+
+    last_time = now
+
+elapsed = last_time - start_time
+print(f"\nAverage speed: {(size * 8) / (elapsed * 10 ** 6):.2f} Mbps")
+
+fig, ax = plt.subplots()
+sns.lineplot(uniform_filter1d(speeds, 5), ax = ax)
+plt.show()
